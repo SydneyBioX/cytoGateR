@@ -19,7 +19,7 @@ template:
 
 navbar:
   structure:
-    left: [intro, reference, articles, ecosystem]
+    left: [intro, reference, articles, news, ecosystem]
     right: [search, github, lightswitch]
   components:
     intro:
