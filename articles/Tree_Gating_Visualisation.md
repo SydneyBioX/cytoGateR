@@ -88,12 +88,12 @@ head(tree_result$prob_mat)
 ```
 
              Tcell      Bcell
-    [1,] 0.2420132 0.10869574
-    [2,] 0.1044301 0.20913893
-    [3,] 0.1893953 0.19045595
-    [4,] 0.2154769 0.14172212
-    [5,] 0.2096673 0.14963182
-    [6,] 0.2575905 0.07937019
+    [1,] 0.2420331 0.10869932
+    [2,] 0.1044705 0.20914714
+    [3,] 0.1894027 0.19045644
+    [4,] 0.2154875 0.14172388
+    [5,] 0.2096765 0.14963320
+    [6,] 0.2576208 0.07937527
 
 ``` r
 
@@ -102,7 +102,7 @@ table(tree_result$hard_label)
 
 
         Bcell     Tcell Uncertain
-          101       685      3577 
+          101       686      3576 
 
 ## 4 Inspect the fitted trees
 
@@ -113,9 +113,9 @@ print_celltype_tree(tree_result$trees$Tcell)
 
     [depth 0] CD3e > 1.565  (sep = 2.78, n = 4363)
      |- low
-     |  [leaf] depth =1 n_cells =1493
+     |  [leaf] depth =1 n_cells =1491
      `- high
-        [leaf] depth =1 n_cells =2870
+        [leaf] depth =1 n_cells =2872
 
 ``` r
 

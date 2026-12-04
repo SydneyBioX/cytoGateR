@@ -50,6 +50,7 @@
     <li><a class="dropdown-item" href="../articles/Performance_Tips.html">Speeding up large analyses</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-ecosystem" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Ecosystem</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-ecosystem">
@@ -169,19 +170,19 @@ imgData names(1): sample_id</code></pre>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">tree_result</span><span class="op">$</span><span class="va">prob_mat</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         Tcell      Bcell
-[1,] 0.2420132 0.10869574
-[2,] 0.1044301 0.20913893
-[3,] 0.1893953 0.19045595
-[4,] 0.2154769 0.14172212
-[5,] 0.2096673 0.14963182
-[6,] 0.2575905 0.07937019</code></pre>
+[1,] 0.2420331 0.10869932
+[2,] 0.1044705 0.20914714
+[3,] 0.1894027 0.19045644
+[4,] 0.2154875 0.14172388
+[5,] 0.2096765 0.14963320
+[6,] 0.2576208 0.07937527</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">tree_result</span><span class="op">$</span><span class="va">hard_label</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Bcell     Tcell Uncertain
-      101       685      3577 </code></pre>
+      101       686      3576 </code></pre>
 </div>
 </div>
 </section><section class="section level2" data-number="4"><h2 data-number="4" id="inspect-the-fitted-trees">
@@ -193,9 +194,9 @@ imgData names(1): sample_id</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>[depth 0] CD3e &gt; 1.565  (sep = 2.78, n = 4363)
  |- low
- |  [leaf] depth =1 n_cells =1493
+ |  [leaf] depth =1 n_cells =1491
  `- high
-    [leaf] depth =1 n_cells =2870</code></pre>
+    [leaf] depth =1 n_cells =2872</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_celltype_tree.html">plot_celltype_tree</a></span><span class="op">(</span><span class="va">tree_result</span><span class="op">$</span><span class="va">trees</span><span class="op">$</span><span class="va">Tcell</span><span class="op">)</span></span></code></pre></div>
