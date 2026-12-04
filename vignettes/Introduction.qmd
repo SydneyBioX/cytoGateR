@@ -9,6 +9,8 @@ format:
   html:
     toc: true
     number-sections: true
+    fig-format: jpeg
+    fig-dpi: 96
 execute:
   warning: false
   message: false

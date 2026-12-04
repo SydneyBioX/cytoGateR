@@ -97,8 +97,11 @@ run_soft_gating <- function(spe, lineage_table,
 #' @param gmm_model_names Optional character vector of model names to pass to
 #'   \code{mclust::Mclust()} for 1D GMM fitting (e.g., \code{"V"}, \code{"E"}).
 #'   Use \code{NULL} (default) to allow selection by BIC.
-#' @param workers Optional integer number of workers for parallel execution.
-#'   Defaults to 1.
+#' @param BPPARAM A \code{\link[BiocParallel]{BiocParallelParam}} object
+#'   controlling parallel tree building, one tree per cell type (default
+#'   \code{BiocParallel::SerialParam()}). Use, for example,
+#'   \code{BiocParallel::MulticoreParam(4)} or
+#'   \code{BiocParallel::SnowParam(4)} to build trees in parallel.
 #'
 #' @return A named list with components:
 #' \describe{
@@ -135,7 +138,7 @@ run_soft_gating <- function(spe, lineage_table,
 #'   max_depth = 1,
 #'   min_cells = 100,
 #'   min_score = 0.1,
-#'   workers = 1
+#'   BPPARAM = BiocParallel::SerialParam()
 #' )
 #' head(tree_result$hard_label)
 #' @export
@@ -149,8 +152,7 @@ run_tree_gating <- function(spe,
                             neg_strength = 0.4, 
                             cutoff_method = c("mean", "equal_posteriors"),
                             gmm_model_names = NULL,
-                            # parallel = FALSE,
-                            workers = 1) {
+                            BPPARAM = BiocParallel::SerialParam()) {
   cutoff_method <- match.arg(cutoff_method)
 
   .assert_spe(spe)
@@ -195,17 +197,16 @@ run_tree_gating <- function(spe,
     tree
   }
 
-  if (workers > 1) {
-    oplan <- future::plan(future::multisession, workers = workers)
-    on.exit(future::plan(oplan), add = TRUE)
-    trees <- furrr::future_map(
-      seq_len(nrow(lineage_table)),
-      build_tree,
-      .options = furrr::furrr_options(seed = TRUE)
-    )
-  } else {
-    trees <- lapply(seq_len(nrow(lineage_table)), build_tree)
+  # Derive a BiocParallel seed from R's RNG so set.seed() gives reproducible
+  # results with any BPPARAM backend.
+  if (.seed_bpparam(BPPARAM)) {
+    on.exit(BiocParallel::bpRNGseed(BPPARAM) <- NULL, add = TRUE)
   }
+  trees <- BiocParallel::bplapply(
+    seq_len(nrow(lineage_table)),
+    build_tree,
+    BPPARAM = BPPARAM
+  )
 
   trees <- setNames(trees, lineage_table$cell_type)
 

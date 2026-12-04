@@ -262,7 +262,6 @@
 #'   to avoid flooding the console). Default \code{FALSE}.
 #' @param class_balanced_loss Logical; if \code{TRUE} (default), weight the loss
 #'   by inverse class frequency to counter class imbalance.
-#' @param seed Optional integer seed for reproducibility.
 #'
 #' @return A named list with components:
 #' \describe{
@@ -295,8 +294,7 @@
 #'     cv_folds = 2,
 #'     repeats = 1,
 #'     agreement_thresh = 0,
-#'     patience = 1,
-#'     seed = 1
+#'     patience = 1
 #'   )
 #'   dl_fit$training_history
 #' }
@@ -319,16 +317,14 @@ train_custom_dl <- function(spe,
                             val_frac = 0.15,
                             patience = 10,
                             verbose_training = FALSE,
-                            class_balanced_loss = TRUE,
-                            seed = NULL) {
+                            class_balanced_loss = TRUE) {
 
 
 
   .require_torch()
-  if (!is.null(seed)) {
-    set.seed(seed)
-    torch::torch_manual_seed(seed)
-  }
+  # Seed torch from R's RNG so that set.seed() before the call makes
+  # training reproducible.
+  torch::torch_manual_seed(sample.int(.Machine$integer.max, 1L))
   .assert_spe(spe)
 
   feat_mat_all <- SummarizedExperiment::assay(spe, assay_name)
@@ -516,8 +512,7 @@ train_custom_dl <- function(spe,
 #'     cv_folds = 2,
 #'     repeats = 1,
 #'     agreement_thresh = 0,
-#'     patience = 1,
-#'     seed = 1
+#'     patience = 1
 #'   )
 #'   dl_prediction <- predict_unknown_with_dl(
 #'     dl_fit$spe,

@@ -11,7 +11,6 @@ train_custom_randomforest(
   unknown_label = "Unknown",
   num.trees = 200,
   mtry = NULL,
-  seed = NULL,
   features = "all",
   cv_folds = 5,
   repeats = 10,
@@ -36,8 +35,6 @@ training/cleaning (default \code{"Unknown"}).}
 
 \item{mtry}{Optional integer \code{mtry} for \code{ranger}. If \code{NULL},
 uses \code{floor(sqrt(p))} where \code{p} is the number of features used.}
-
-\item{seed}{Optional integer seed for reproducibility.}
 
 \item{features}{Character vector of feature (marker) names to use, or
 \code{"all"} to use all assay rows (default \code{"all"}).}
@@ -111,8 +108,7 @@ fit <- train_custom_randomforest(
   cv_folds = 2,
   repeats = 1,
   agreement_thresh = 0,
-  num_threads = 1,
-  seed = 1
+  num_threads = 1
 )
 fit$model
 }

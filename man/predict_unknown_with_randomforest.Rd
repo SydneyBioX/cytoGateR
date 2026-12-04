@@ -85,8 +85,7 @@ fit <- train_custom_randomforest(
   cv_folds = 2,
   repeats = 1,
   agreement_thresh = 0,
-  num_threads = 1,
-  seed = 1
+  num_threads = 1
 )
 prediction <- predict_unknown_with_randomforest(
   fit$spe,

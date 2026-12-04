@@ -34,6 +34,8 @@ navbar:
         href: articles/Machine_Learning_Prediction.html
       - text: Hierarchical kNN
         href: articles/Hierarchical_KNN.html
+      - text: Speeding up large analyses
+        href: articles/Performance_Tips.html
     ecosystem:
       text: Ecosystem
       menu:
@@ -60,9 +62,9 @@ articles:
   - Tree_Gating_Visualisation
   - Machine_Learning_Prediction
   - Hierarchical_KNN
-- title: Extended examples
+- title: Practical guides
   contents:
-  - Basic_Pipeline
+  - articles/Performance_Tips
 
 reference:
 - title: Marker-aware gating

@@ -49,6 +49,12 @@ more memory. Default is \code{1000L}}
 
 \item{unassigned_label}{character label for Unassigned cells (default "Unassigned")}
 }
+\value{
+The input \code{spe} with an added \code{colData} column named by
+  \code{out_col} (default \code{"hier_label"}) holding the predicted
+  leaf label for each cell, or \code{unassigned_label} for cells that could
+  not be confidently assigned.
+}
 \description{
 Recursive Hierarchical kNN with BiocParallel Ensemble
 }

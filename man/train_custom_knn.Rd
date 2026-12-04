@@ -15,7 +15,6 @@ train_custom_knn(
   agreement_thresh = 0.8,
   k = 5,
   method = "pearson",
-  seed = NULL,
   chunk_size = 250L,
   BPPARAM = BiocParallel::SerialParam()
 )
@@ -52,9 +51,7 @@ kNN classifier during consensus cleaning. Default is \code{5}.}
 
 \item{method}{Character string specifying the similarity or distance metric
 used for kNN. Options include \code{"pearson"}, \code{"spearman"},
-\code{"cosine"}, or \code{"euclidean"}. Default is \code{"pearson"}.}
-
-\item{seed}{Optional integer for random seed to ensure reproducibility.
+\code{"cosine"}, or \code{"euclidean"}. Default is \code{"pearson"}.
 Default is \code{NULL}.}
 
 \item{chunk_size}{Integer number of test cells processed per block inside
@@ -103,8 +100,7 @@ knn_ref <- train_custom_knn(
   cv_folds = 2,
   repeats = 1,
   agreement_thresh = 0.5,
-  k = 3,
-  seed = 1
+  k = 3
 )
 knn_ref$model
 }

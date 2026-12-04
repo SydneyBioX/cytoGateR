@@ -5,3 +5,11 @@
 ^vignettes/.*\.html$
 ^vignettes/.*_files$
 ^vignettes/\.quarto$
+^docs$
+^pkgdown$
+^_pkgdown\.yml$
+^\.github$
+^\.pytest_cache$
+^\.Rhistory$
+^hierarchical_knn_speed_suggestions\.md$
+^vignettes/articles$

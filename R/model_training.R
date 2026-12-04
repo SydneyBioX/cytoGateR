@@ -195,7 +195,6 @@ custom_labels <- function(spe,
 #'   (default \code{200}).
 #' @param mtry Optional integer \code{mtry} for \code{ranger}. If \code{NULL},
 #'   uses \code{floor(sqrt(p))} where \code{p} is the number of features used.
-#' @param seed Optional integer seed for reproducibility.
 #' @param features Character vector of feature (marker) names to use, or
 #'   \code{"all"} to use all assay rows (default \code{"all"}).
 #' @param cv_folds Integer number of folds used for stratified cross-validation
@@ -248,8 +247,7 @@ custom_labels <- function(spe,
 #'   cv_folds = 2,
 #'   repeats = 1,
 #'   agreement_thresh = 0,
-#'   num_threads = 1,
-#'   seed = 1
+#'   num_threads = 1
 #' )
 #' fit$model
 #' }
@@ -260,14 +258,12 @@ train_custom_randomforest <- function(spe,
                                       unknown_label = "Unknown",
                                       num.trees = 200,
                                       mtry = NULL,
-                                      seed = NULL,
                                       features = "all",
                                       cv_folds = 5,
                                       repeats = 10,
                                       agreement_thresh = 0.8,
                                       num_threads = 2) {
 
-  if (!is.null(seed)) set.seed(seed)
   .assert_spe(spe)
 
   feat_mat_all <- SummarizedExperiment::assay(spe, assay_name)
@@ -570,8 +566,7 @@ label_agreement_rates <- function(spe,
 #'   cv_folds = 2,
 #'   repeats = 1,
 #'   agreement_thresh = 0,
-#'   num_threads = 1,
-#'   seed = 1
+#'   num_threads = 1
 #' )
 #' prediction <- predict_unknown_with_randomforest(
 #'   fit$spe,
@@ -955,7 +950,6 @@ apply_cutoff_labels <- function(res,
 #' @param method Character string specifying the similarity or distance metric
 #'   used for kNN. Options include \code{"pearson"}, \code{"spearman"},
 #'   \code{"cosine"}, or \code{"euclidean"}. Default is \code{"pearson"}.
-#' @param seed Optional integer for random seed to ensure reproducibility.
 #'   Default is \code{NULL}.
 #' @param chunk_size Integer number of test cells processed per block inside
 #'   weighted kNN calls. Smaller values reduce peak RAM with identical
@@ -995,8 +989,7 @@ apply_cutoff_labels <- function(res,
 #'   cv_folds = 2,
 #'   repeats = 1,
 #'   agreement_thresh = 0.5,
-#'   k = 3,
-#'   seed = 1
+#'   k = 3
 #' )
 #' knn_ref$model
 #' }
@@ -1011,12 +1004,15 @@ train_custom_knn <- function(spe,
                              agreement_thresh = 0.8,
                              k = 5,
                              method = "pearson",
-                             seed = NULL,
                              chunk_size = 250L,
                              BPPARAM = BiocParallel::SerialParam()) { # Added BPPARAM
 
-  if (!is.null(seed)) set.seed(seed)
   .assert_spe(spe)
+  # Derive a BiocParallel seed from R's RNG so set.seed() gives reproducible
+  # results with any BPPARAM backend.
+  if (.seed_bpparam(BPPARAM)) {
+    on.exit(BiocParallel::bpRNGseed(BPPARAM) <- NULL, add = TRUE)
+  }
 
   feat_mat <- SummarizedExperiment::assay(spe, assay_name)
   features_use <- if (length(features) == 1 && features == "all") rownames(feat_mat) else intersect(features, rownames(feat_mat))
@@ -1137,8 +1133,7 @@ train_custom_knn <- function(spe,
 #'   cv_folds = 2,
 #'   repeats = 1,
 #'   agreement_thresh = 0.5,
-#'   k = 3,
-#'   seed = 1
+#'   k = 3
 #' )
 #' prediction <- predict_unknown_with_knn(
 #'   knn_ref$spe,
@@ -1413,6 +1408,10 @@ predict_wknn_multi <- function(train_data,
 #'   during prediction. Increasing this value may improve speed but requires
 #'   more memory. Default is \code{1000L}
 #' @param unassigned_label character label for Unassigned cells (default "Unassigned")
+#' @return The input \code{spe} with an added \code{colData} column named by
+#'   \code{out_col} (default \code{"hier_label"}) holding the predicted
+#'   leaf label for each cell, or \code{unassigned_label} for cells that could
+#'   not be confidently assigned.
 #' @examples
 #' \donttest{
 #' data("cytoGateR_example", package = "cytoGateR")
@@ -1460,6 +1459,11 @@ predict_hierarchical_knn_recursive <- function(spe,
                                                unassigned_label = "Unassigned") {   # <-- NEW
 
   .assert_spe(spe)
+  # Derive a BiocParallel seed from R's RNG so set.seed() gives reproducible
+  # results with any BPPARAM backend.
+  if (.seed_bpparam(BPPARAM)) {
+    on.exit(BiocParallel::bpRNGseed(BPPARAM) <- NULL, add = TRUE)
+  }
   n_cells    <- ncol(spe)
 
 

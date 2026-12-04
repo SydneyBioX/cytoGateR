@@ -300,3 +300,23 @@ calculate_spatial_prior_labels <- function(spe,
   SummarizedExperiment::colData(spe)[[out_col]] <- spatial_results
   return(spe)
 }
+
+#' Give a BiocParallelParam an RNG seed drawn from R's RNG
+#'
+#' BiocParallel ignores \code{set.seed()} unless the backend has an
+#' \code{RNGseed}. When none is set, draw one from R's RNG so that
+#' \code{set.seed()} before the call gives reproducible results with any
+#' backend. Callers should reset the seed to \code{NULL} on exit when this
+#' returns \code{TRUE}.
+#'
+#' @param BPPARAM A \code{BiocParallelParam} object.
+#' @return \code{TRUE} (invisibly) if a seed was set, otherwise \code{FALSE}.
+#' @keywords internal
+#' @noRd
+.seed_bpparam <- function(BPPARAM) {
+  if (!is.null(BiocParallel::bpRNGseed(BPPARAM))) {
+    return(invisible(FALSE))
+  }
+  BiocParallel::bpRNGseed(BPPARAM) <- sample.int(.Machine$integer.max, 1L)
+  invisible(TRUE)
+}

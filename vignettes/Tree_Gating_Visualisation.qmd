@@ -9,6 +9,8 @@ format:
   html:
     toc: true
     number-sections: true
+    fig-format: jpeg
+    fig-dpi: 96
 execute:
   warning: false
   message: false
@@ -58,7 +60,7 @@ tree_result <- run_tree_gating(
   min_cells = 100,
   min_score = 0.1,
   uncert_thresh = 0.25,
-  workers = 1
+  BPPARAM = BiocParallel::SerialParam()
 )
 ```
 

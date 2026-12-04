@@ -64,8 +64,7 @@ if (requireNamespace("torch", quietly = TRUE) &&
     cv_folds = 2,
     repeats = 1,
     agreement_thresh = 0,
-    patience = 1,
-    seed = 1
+    patience = 1
   )
   dl_prediction <- predict_unknown_with_dl(
     dl_fit$spe,

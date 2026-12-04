@@ -110,7 +110,7 @@ tree_result <- cytoGateR::run_tree_gating(
   uncert_thresh = 0.25,
   neg_strength = 0.5,
   cutoff_method = "equal_posteriors",
-  workers = 1
+  BPPARAM = BiocParallel::SerialParam()
 )
 
 tree_result <- cytoGateR::apply_cutoff_labels(
@@ -140,7 +140,6 @@ knn_reference <- cytoGateR::train_custom_knn(
   agreement_thresh = 0.6,
   k = 3,
   method = "pearson",
-  seed = 123,
   chunk_size = 500L,
   BPPARAM = BiocParallel::SerialParam()
 )
@@ -235,6 +234,18 @@ for (column_name in names(SummarizedExperiment::colData(subspe))) {
     SummarizedExperiment::colData(subspe)[[column_name]] <-
       droplevels(column_value)
   }
+}
+
+## Round stored values to keep the package tarball within the Bioconductor
+## size limit. The kNN probability columns are left unrounded so that each
+## row still sums to one.
+SummarizedExperiment::assay(subspe, "exprs") <-
+  round(SummarizedExperiment::assay(subspe, "exprs"), 3)
+SpatialExperiment::spatialCoords(subspe) <-
+  round(SpatialExperiment::spatialCoords(subspe), 1)
+for (column_name in c("prob_best", "knn_confidence", tree_probability_columns)) {
+  SummarizedExperiment::colData(subspe)[[column_name]] <-
+    round(SummarizedExperiment::colData(subspe)[[column_name]], 3)
 }
 
 cytoGateR_example <- subspe

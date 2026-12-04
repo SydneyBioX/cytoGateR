@@ -65,8 +65,7 @@ knn_ref <- train_custom_knn(
   cv_folds = 2,
   repeats = 1,
   agreement_thresh = 0.5,
-  k = 3,
-  seed = 1
+  k = 3
 )
 prediction <- predict_unknown_with_knn(
   knn_ref$spe,

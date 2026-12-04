@@ -15,7 +15,7 @@ run_tree_gating(
   neg_strength = 0.4,
   cutoff_method = c("mean", "equal_posteriors"),
   gmm_model_names = NULL,
-  workers = 1
+  BPPARAM = BiocParallel::SerialParam()
 )
 }
 \arguments{
@@ -50,8 +50,11 @@ One of \code{"mean"} or \code{"equal_posteriors"}.}
 \code{mclust::Mclust()} for 1D GMM fitting (e.g., \code{"V"}, \code{"E"}).
 Use \code{NULL} (default) to allow selection by BIC.}
 
-\item{workers}{Optional integer number of workers for parallel execution.
-Defaults to 1.}
+\item{BPPARAM}{A \code{\link[BiocParallel]{BiocParallelParam}} object
+controlling parallel tree building, one tree per cell type (default
+\code{BiocParallel::SerialParam()}). Use, for example,
+\code{BiocParallel::MulticoreParam(4)} or
+\code{BiocParallel::SnowParam(4)} to build trees in parallel.}
 }
 \value{
 A named list with components:
@@ -107,7 +110,7 @@ tree_result <- run_tree_gating(
   max_depth = 1,
   min_cells = 100,
   min_score = 0.1,
-  workers = 1
+  BPPARAM = BiocParallel::SerialParam()
 )
 head(tree_result$hard_label)
 }

@@ -9,6 +9,8 @@ format:
   html:
     toc: true
     number-sections: true
+    fig-format: jpeg
+    fig-dpi: 96
 execute:
   warning: false
   message: false
@@ -39,6 +41,7 @@ Only cells with a known `core_group` label are used during reference cleaning.
 The `"Unassigned"` cells are retained for subsequent prediction.
 
 ```{r}
+set.seed(1)
 knn_reference <- train_custom_knn(
   spe,
   label_col = "core_group",
@@ -50,7 +53,6 @@ knn_reference <- train_custom_knn(
   agreement_thresh = 0.5,
   k = 3,
   method = "pearson",
-  seed = 1,
   BPPARAM = BiocParallel::SerialParam()
 )
 ```
@@ -145,13 +147,13 @@ following production alternatives are not evaluated during vignette building.
 
 ```{r}
 #| eval: false
+set.seed(1)
 rf_reference <- train_custom_randomforest(
   spe,
   label_col = "core_group",
   unknown_label = "Unassigned",
   cv_folds = 5,
-  repeats = 10,
-  seed = 1
+  repeats = 10
 )
 
 dl_reference <- train_custom_dl(
@@ -160,8 +162,7 @@ dl_reference <- train_custom_dl(
   unknown_label = "Unassigned",
   epochs = 50,
   cv_folds = 5,
-  repeats = 3,
-  seed = 1
+  repeats = 3
 )
 ```
 
