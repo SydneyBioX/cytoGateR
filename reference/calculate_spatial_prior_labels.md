@@ -72,7 +72,7 @@ spe <- calculate_spatial_prior_labels(
 table(SummarizedExperiment::colData(spe)$spatial_label)
 #> 
 #>       Bcell     BnTcell         CD4         CD8     Myeloid  Neutrophil 
-#>         714        1392         777         514         274          36 
+#>         714        1390         778         515         274          36 
 #> Plasma_cell      Stroma        Treg       Tumor 
 #>          40         398         135          83 
 ```

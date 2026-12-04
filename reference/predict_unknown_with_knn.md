@@ -93,8 +93,7 @@ knn_ref <- train_custom_knn(
   cv_folds = 2,
   repeats = 1,
   agreement_thresh = 0.5,
-  k = 3,
-  seed = 1
+  k = 3
 )
 #> Starting Parallel Weighted kNN (pearson) cleaning on 1378 cells: 1 repeats...
 #> Aggregating results from workers...
@@ -106,7 +105,7 @@ prediction <- predict_unknown_with_knn(
   threshold = 0.5,
   k = 3
 )
-#> Predicting 3577 unknown cells using pearson kNN...
+#> Predicting 3590 unknown cells using pearson kNN...
 head(SummarizedExperiment::colData(prediction$spe)$knn_label_filled)
 #> [1] "CD8"     "Bcell"   "BnTcell" "CD8"     "BnTcell" "CD4"    
 # }

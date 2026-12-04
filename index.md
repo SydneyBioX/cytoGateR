@@ -118,7 +118,7 @@ tree_result <- run_tree_gating(
   max_depth = 1,
   min_cells = 100,
   min_score = 0.1,
-  workers = 1
+  BPPARAM = BiocParallel::SerialParam()
 )
 
 table(tree_result$hard_label)

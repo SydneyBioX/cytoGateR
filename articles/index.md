@@ -14,6 +14,7 @@
 - [Hierarchical kNN
   Classification](https://sydneybiox.github.io/cytoGateR/articles/Hierarchical_KNN.md):
 
-### Extended examples
+### Practical guides
 
-- [Basics](https://sydneybiox.github.io/cytoGateR/articles/Basic_Pipeline.md):
+- [Speeding Up Large
+  Analyses](https://sydneybiox.github.io/cytoGateR/articles/Performance_Tips.md):

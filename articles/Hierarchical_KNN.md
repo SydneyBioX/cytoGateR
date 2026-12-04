@@ -86,7 +86,7 @@ hc_tree$labels
 plot(hc_tree, main = "Hierarchy of reference cell types")
 ```
 
-![](Hierarchical_KNN_files/figure-html/unnamed-chunk-3-1.png)
+![](Hierarchical_KNN_files/figure-html/unnamed-chunk-3-1.jpeg)
 
 ## 4 Build node-specific references
 
@@ -192,9 +192,9 @@ table(SummarizedExperiment::colData(spe)$hier_label)
 
 
           Bcell     BnTcell         CD4         CD8     Myeloid  Neutrophil
-            581        1178         882         592         296          22
+            538        1190         849         628         343          26
     Plasma_cell      Stroma        Treg       Tumor
-            136         425         198          53 
+            130         403         200          56 
 
 The predictions can be compared with labels already stored in the demo
 object:
@@ -210,30 +210,30 @@ label_confusion_matrix(
 
                  v2
     v1            Bcell BnTcell  CD4  CD8 Myeloid Neutrophil Plasma_cell Stroma
-      Bcell         479       8   18    8      21          0          16      2
-      BnTcell        60    1068  101   64       0          0           0      1
-      CD4             4      32  686    7       5          0           5     10
-      CD8             0      43   13  457       3          0           7     16
-      Myeloid        14       0   13    5     250          3           7     13
-      Neutrophil      4       0    3    0       6         18           5      4
-      Plasma_cell     1       0    2    3       1          0          48      6
-      Stroma          6       0    0    0       2          1          34    356
-      Treg            0      11   18    0       0          0           1      2
-      Tumor           0       0    0   29       0          0           1      4
-      Unassigned     13      16   28   19       8          0          12     11
+      Bcell         455      18   18    9      30          0          15      3
+      BnTcell        50    1073   84   83       0          0           2      1
+      CD4             1      40  677    8      14          1           3     10
+      CD8             1      35   12  464       8          0           6     13
+      Myeloid        14       0    9    5     268          0           4      6
+      Neutrophil      4       0    1    1       4         25           2      4
+      Plasma_cell     1       0    2    5       1          0          48      4
+      Stroma          3       0    0    1       7          0          39    347
+      Treg            0       7   22    1       1          0           0      2
+      Tumor           0       0    0   25       0          0           0      4
+      Unassigned      9      17   24   26      10          0          11      9
                  v2
     v1            Treg Tumor Unassigned
-      Bcell          3     0          0
-      BnTcell       16     0          0
-      CD4           26     0          0
-      CD8            0     1          0
-      Myeloid        1     0          0
-      Neutrophil     0     1          0
+      Bcell          7     0          0
+      BnTcell       17     0          0
+      CD4           21     0          0
+      CD8            1     0          0
+      Myeloid        0     0          0
+      Neutrophil     0     0          0
       Plasma_cell    0     0          0
-      Stroma         1     0          0
-      Treg         143     0          0
-      Tumor          0    51          0
-      Unassigned     8     0          0
+      Stroma         3     0          0
+      Treg         142     0          0
+      Tumor          0    56          0
+      Unassigned     9     0          0
 
 ``` r
 
@@ -245,16 +245,16 @@ label_agreement_rates(
 ```
 
              label match_n union_n agreement
-    1        Bcell     479     657 0.7290715
-    2      BnTcell    1068    1420 0.7521127
-    3          CD4     686     971 0.7064882
-    4          CD8     457     675 0.6770370
-    5      Myeloid     250     352 0.7102273
-    6   Neutrophil      18      45 0.4000000
-    7  Plasma_cell      48     149 0.3221477
-    8       Stroma     356     469 0.7590618
-    9         Treg     143     230 0.6217391
-    10       Tumor      51      87 0.5862069
+    1        Bcell     455     638 0.7131661
+    2      BnTcell    1073    1427 0.7519271
+    3          CD4     677     947 0.7148891
+    4          CD8     464     704 0.6590909
+    5      Myeloid     268     381 0.7034121
+    6   Neutrophil      25      42 0.5952381
+    7  Plasma_cell      48     143 0.3356643
+    8       Stroma     347     456 0.7609649
+    9         Treg     142     233 0.6094421
+    10       Tumor      56      85 0.6588235
     11  Unassigned       0     115 0.0000000
 
 Finally, display the hierarchical predictions in spatial coordinates:
@@ -268,7 +268,7 @@ plot_labelled_cells(
 )
 ```
 
-![](Hierarchical_KNN_files/figure-html/unnamed-chunk-10-1.png)
+![](Hierarchical_KNN_files/figure-html/unnamed-chunk-10-1.jpeg)
 
 ## 7 Production settings
 
@@ -297,13 +297,13 @@ spe <- predict_hierarchical_knn_recursive(
 sessionInfo()
 ```
 
-    R version 4.6.1 (2026-06-24)
+    R version 4.6.2 (2026-10-29)
     Platform: x86_64-pc-linux-gnu
-    Running under: Ubuntu 24.04.5 LTS
+    Running under: Ubuntu 26.04.1 LTS
 
     Matrix products: default
     BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
-    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 
     locale:
      [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8
@@ -318,35 +318,35 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] cytoGateR_0.99.0
+    [1] cytoGateR_0.99.1
 
     loaded via a namespace (and not attached):
      [1] SummarizedExperiment_1.42.0 gtable_0.3.6
-     [3] rjson_0.2.23                xfun_0.61
-     [5] ggplot2_4.0.3               ggrepel_0.9.8
-     [7] Biobase_2.72.0              lattice_0.22-9
-     [9] vctrs_0.7.3                 tools_4.6.1
-    [11] generics_0.1.4              parallel_4.6.1
-    [13] stats4_4.6.1                proxy_0.4-29
+     [3] rjson_0.2.23                xfun_0.63
+     [5] ggplot2_4.0.5               ggrepel_0.9.8
+     [7] Biobase_2.72.0              lattice_0.23-1
+     [9] vctrs_0.7.3                 tools_4.6.2
+    [11] generics_0.1.4              parallel_4.6.2
+    [13] stats4_4.6.2                proxy_0.4-29
     [15] tibble_3.3.1                pkgconfig_2.0.3
-    [17] Matrix_1.7-5                RColorBrewer_1.1-3
-    [19] pals_1.10                   S7_0.2.2
+    [17] Matrix_1.7-6                RColorBrewer_1.1-3
+    [19] pals_1.10                   S7_1.0.0
     [21] S4Vectors_0.50.3            lifecycle_1.0.5
-    [23] compiler_4.6.1              farver_2.1.2
-    [25] ggforce_0.5.0               mapproj_1.2.12
+    [23] compiler_4.6.2              farver_2.1.2
+    [25] ggforce_0.6.0               mapproj_1.2.12
     [27] codetools_0.2-20            Seqinfo_1.2.0
-    [29] graphlayouts_1.2.5          maps_3.4.3
+    [29] graphlayouts_1.3.0          maps_3.4.4
     [31] htmltools_0.5.9             yaml_2.3.12
     [33] pillar_1.11.1               tidyr_1.3.2
-    [35] MASS_7.3-65                 BiocParallel_1.46.0
+    [35] MASS_7.3-66                 BiocParallel_1.46.0
     [37] SingleCellExperiment_1.34.0 DelayedArray_0.38.2
-    [39] cachem_1.1.0                dbscan_1.2.7
+    [39] cachem_1.1.0                dbscan_1.3.0
     [41] magick_2.9.1                viridis_0.6.5
-    [43] abind_1.4-8                 mclust_6.1.3
+    [43] abind_1.4-8                 mclust_6.1.4
     [45] tidyselect_1.2.1            digest_0.6.39
     [47] dplyr_1.2.1                 purrr_1.2.2
     [49] labeling_0.4.3              polyclip_1.10-7
-    [51] fastmap_1.2.0               grid_4.6.1
+    [51] fastmap_1.2.0               grid_4.6.2
     [53] colorspace_2.1-4            cli_3.6.6
     [55] SparseArray_1.12.3          magrittr_2.0.5
     [57] S4Arrays_1.12.1             dichromat_2.0-1
@@ -354,7 +354,7 @@ sessionInfo()
     [61] withr_3.0.3                 scales_1.4.0
     [63] rmarkdown_2.32              XVector_0.52.0
     [65] matrixStats_1.5.0           igraph_2.3.4
-    [67] otel_0.2.0                  gridExtra_2.3.1
+    [67] otel_0.3.0                  gridExtra_2.3.1
     [69] SpatialExperiment_1.22.0    memoise_2.0.1
     [71] evaluate_1.0.5              knitr_1.52
     [73] GenomicRanges_1.64.0        IRanges_2.46.0

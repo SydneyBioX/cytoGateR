@@ -25,7 +25,6 @@ train_custom_randomforest(
   unknown_label = "Unknown",
   num.trees = 200,
   mtry = NULL,
-  seed = NULL,
   features = "all",
   cv_folds = 5,
   repeats = 10,
@@ -63,10 +62,6 @@ train_custom_randomforest(
 
   Optional integer `mtry` for `ranger`. If `NULL`, uses `floor(sqrt(p))`
   where `p` is the number of features used.
-
-- seed:
-
-  Optional integer seed for reproducibility.
 
 - features:
 
@@ -171,8 +166,7 @@ fit <- train_custom_randomforest(
   cv_folds = 2,
   repeats = 1,
   agreement_thresh = 0,
-  num_threads = 1,
-  seed = 1
+  num_threads = 1
 )
 #> Processing 1378 core cells via 1 repeated CV folds...
 #> Training final model on 1378 cleaned cells...
@@ -190,6 +184,6 @@ fit$model
 #> Target node size:                 10 
 #> Variable importance mode:         none 
 #> Splitrule:                        gini 
-#> OOB prediction error (Brier s.):  0.1906214 
+#> OOB prediction error (Brier s.):  0.1907647 
 # }
 ```

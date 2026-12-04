@@ -78,6 +78,12 @@ predict_hierarchical_knn_recursive(
 
   character label for Unassigned cells (default "Unassigned")
 
+## Value
+
+The input `spe` with an added `colData` column named by `out_col`
+(default `"hier_label"`) holding the predicted leaf label for each cell,
+or `unassigned_label` for cells that could not be confidently assigned.
+
 ## Examples
 
 ``` r
@@ -111,7 +117,7 @@ spe <- predict_hierarchical_knn_recursive(
 )
 #> Starting recursive ensemble classification for 4363 cells (chunk_size=1000)...
 head(SummarizedExperiment::colData(spe)$hier_label)
-#> [1] "BnTcell"    "Bcell"      "BnTcell"    "Unassigned" "BnTcell"   
+#> [1] "Unassigned" "Bcell"      "BnTcell"    "Unassigned" "BnTcell"   
 #> [6] "CD4"       
 # }
 ```

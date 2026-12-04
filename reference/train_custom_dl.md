@@ -28,8 +28,7 @@ train_custom_dl(
   val_frac = 0.15,
   patience = 10,
   verbose_training = FALSE,
-  class_balanced_loss = TRUE,
-  seed = NULL
+  class_balanced_loss = TRUE
 )
 ```
 
@@ -123,10 +122,6 @@ train_custom_dl(
   Logical; if `TRUE` (default), weight the loss by inverse class
   frequency to counter class imbalance.
 
-- seed:
-
-  Optional integer seed for reproducibility.
-
 ## Value
 
 A named list with components:
@@ -179,8 +174,7 @@ if (requireNamespace("torch", quietly = TRUE) &&
     cv_folds = 2,
     repeats = 1,
     agreement_thresh = 0,
-    patience = 1,
-    seed = 1
+    patience = 1
   )
   dl_fit$training_history
 }

@@ -34,6 +34,7 @@ prediction.
 
 ``` r
 
+set.seed(1)
 knn_reference <- train_custom_knn(
   spe,
   label_col = "core_group",
@@ -45,7 +46,6 @@ knn_reference <- train_custom_knn(
   agreement_thresh = 0.5,
   k = 3,
   method = "pearson",
-  seed = 1,
   BPPARAM = BiocParallel::SerialParam()
 )
 ```
@@ -66,7 +66,7 @@ names(knn_reference)
 dim(knn_reference$model$reference_data)
 ```
 
-    [1] 782   4
+    [1] 793   4
 
 ``` r
 
@@ -75,9 +75,9 @@ table(knn_reference$model$reference_labels)
 
 
           Bcell     BnTcell         CD4         CD8     Myeloid  Neutrophil
-            175         197         154         165          52           0
+            180         197         160         166          44           0
     Plasma_cell      Stroma        Treg       Tumor
-              6           7          24           2 
+              2           9          35           0 
 
 ## 3 Predict unassigned cells
 
@@ -105,9 +105,9 @@ table(prediction_cd$knn_label_filled)
 
 
           Bcell     BnTcell         CD4         CD8     Myeloid Plasma_cell
-            603        1369         861         502         564          66
-         Stroma        Treg       Tumor  Unassigned
-            106         131          59         102 
+            654        1390         829         520         589           2
+         Stroma        Treg  Unassigned
+             84         162         133 
 
 ``` r
 
@@ -115,7 +115,7 @@ summary(prediction_cd$knn_confidence)
 ```
 
        Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs
-     0.3334  0.6670  1.0000  0.8771  1.0000  1.0000     782 
+     0.3334  0.6669  1.0000  0.8741  1.0000  1.0000     793 
 
 ## 4 Assemble the full probability matrix
 
@@ -163,12 +163,12 @@ head(uncertainty)
 ```
 
          cell_id   entropy gini_impurity margin_uncertainty spatial_discordance
-    12_1    12_1 0.0000000     0.0000000          0.0000000           0.3333333
-    12_2    12_2 0.0000000     0.0000000          0.0000000           0.3333333
-    12_3    12_3 0.0000000     0.0000000          0.0000000           0.3333333
-    12_4    12_4 0.0000000     0.0000000          0.0000000           1.0000000
-    12_5    12_5 0.2763651     0.4936561          0.6662051           1.0000000
-    12_6    12_6 0.2764426     0.4938469          0.6667198           0.6666667
+    12_1    12_1 0.0000000      0.000000          0.0000000           0.3333333
+    12_2    12_2 0.0000000      0.000000          0.0000000           0.3333333
+    12_3    12_3 0.0000000      0.000000          0.0000000           0.3333333
+    12_4    12_4 0.0000000      0.000000          0.0000000           1.0000000
+    12_5    12_5 0.2768968      0.494965          0.6697531           0.3333333
+    12_6    12_6 0.0000000      0.000000          0.0000000           0.6666667
 
 ## 6 Compare labels
 
@@ -183,32 +183,32 @@ label_confusion_matrix(
 
                  v2
     v1            Bcell BnTcell  CD4  CD8 Myeloid Neutrophil Plasma_cell Stroma
-      Bcell         212      21    3    3      33          0           5      7
-      BnTcell       256    1197  526  344      56          0          11      4
-      CD4             0       0    5    0       0          0           0      0
-      CD8             0       4    1   78       0          0           1      0
-      Myeloid        52      30   74   39     314          0          34     45
-      Neutrophil      5       0    3    1      27          0           1      8
-      Plasma_cell     0       0    1    0       1          0           0      1
-      Stroma          0       1    2    1       5          0           1      0
-      Treg            0       5  170    0      10          0           2      0
+      Bcell         220      20    5    3      30          0           0      6
+      BnTcell       265    1209  502  355      49          0           0      8
+      CD4             0       0    4    0       0          0           0      0
+      CD8             0       4    2   78       3          0           0      0
+      Myeloid        83      37   77   43     330          0           2     28
+      Neutrophil      8       0    1    1      33          0           0      0
+      Plasma_cell     0       0    1    0       2          0           0      0
+      Stroma          1       1    2    2       4          0           0      0
+      Treg            0       5  159    0      11          0           0      0
       Tumor           0       0    0    0       1          0           0      0
       Unassigned      0       0    0    0       0          0           0      0
-      Uncertain      78     111   76   36     117          0          11     41
+      Uncertain      77     114   76   38     126          0           0     42
                  v2
     v1            Treg Tumor Unassigned Uncertain
-      Bcell          0     5          7         0
-      BnTcell       80     3         29         0
-      CD4            0     0          0         0
-      CD8            1     0          2         0
-      Myeloid        7    26         33         0
-      Neutrophil     1     8          0         0
+      Bcell          1     0         11         0
+      BnTcell       84     0         34         0
+      CD4            1     0          0         0
+      CD8            0     0          0         0
+      Myeloid       13     0         41         0
+      Neutrophil     3     0          8         0
       Plasma_cell    0     0          0         0
       Stroma         0     0          1         0
-      Treg          33     3          3         0
+      Treg          44     0          7         0
       Tumor          0     0          0         0
       Unassigned     0     0          0         0
-      Uncertain      9    14         27         0
+      Uncertain     16     0         31         0
 
 ``` r
 
@@ -219,7 +219,7 @@ plot_labelled_cells(
 )
 ```
 
-![](Machine_Learning_Prediction_files/figure-html/unnamed-chunk-9-1.png)
+![](Machine_Learning_Prediction_files/figure-html/unnamed-chunk-9-1.jpeg)
 
 ## 7 Other classifiers
 
@@ -230,13 +230,13 @@ vignette building.
 
 ``` r
 
+set.seed(1)
 rf_reference <- train_custom_randomforest(
   spe,
   label_col = "core_group",
   unknown_label = "Unassigned",
   cv_folds = 5,
-  repeats = 10,
-  seed = 1
+  repeats = 10
 )
 
 dl_reference <- train_custom_dl(
@@ -245,8 +245,7 @@ dl_reference <- train_custom_dl(
   unknown_label = "Unassigned",
   epochs = 50,
   cv_folds = 5,
-  repeats = 3,
-  seed = 1
+  repeats = 3
 )
 ```
 
@@ -257,13 +256,13 @@ dl_reference <- train_custom_dl(
 sessionInfo()
 ```
 
-    R version 4.6.1 (2026-06-24)
+    R version 4.6.2 (2026-10-29)
     Platform: x86_64-pc-linux-gnu
-    Running under: Ubuntu 24.04.5 LTS
+    Running under: Ubuntu 26.04.1 LTS
 
     Matrix products: default
     BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
-    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 
     locale:
      [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8
@@ -278,35 +277,35 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] cytoGateR_0.99.0
+    [1] cytoGateR_0.99.1
 
     loaded via a namespace (and not attached):
      [1] SummarizedExperiment_1.42.0 gtable_0.3.6
-     [3] rjson_0.2.23                xfun_0.61
-     [5] ggplot2_4.0.3               ggrepel_0.9.8
-     [7] Biobase_2.72.0              lattice_0.22-9
-     [9] vctrs_0.7.3                 tools_4.6.1
-    [11] generics_0.1.4              parallel_4.6.1
-    [13] stats4_4.6.1                proxy_0.4-29
+     [3] rjson_0.2.23                xfun_0.63
+     [5] ggplot2_4.0.5               ggrepel_0.9.8
+     [7] Biobase_2.72.0              lattice_0.23-1
+     [9] vctrs_0.7.3                 tools_4.6.2
+    [11] generics_0.1.4              parallel_4.6.2
+    [13] stats4_4.6.2                proxy_0.4-29
     [15] tibble_3.3.1                pkgconfig_2.0.3
-    [17] Matrix_1.7-5                RColorBrewer_1.1-3
-    [19] pals_1.10                   S7_0.2.2
+    [17] Matrix_1.7-6                RColorBrewer_1.1-3
+    [19] pals_1.10                   S7_1.0.0
     [21] S4Vectors_0.50.3            lifecycle_1.0.5
-    [23] compiler_4.6.1              farver_2.1.2
-    [25] ggforce_0.5.0               mapproj_1.2.12
+    [23] compiler_4.6.2              farver_2.1.2
+    [25] ggforce_0.6.0               mapproj_1.2.12
     [27] codetools_0.2-20            Seqinfo_1.2.0
-    [29] graphlayouts_1.2.5          maps_3.4.3
+    [29] graphlayouts_1.3.0          maps_3.4.4
     [31] htmltools_0.5.9             yaml_2.3.12
     [33] pillar_1.11.1               tidyr_1.3.2
-    [35] MASS_7.3-65                 BiocParallel_1.46.0
+    [35] MASS_7.3-66                 BiocParallel_1.46.0
     [37] SingleCellExperiment_1.34.0 DelayedArray_0.38.2
-    [39] cachem_1.1.0                dbscan_1.2.7
+    [39] cachem_1.1.0                dbscan_1.3.0
     [41] magick_2.9.1                viridis_0.6.5
-    [43] abind_1.4-8                 mclust_6.1.3
+    [43] abind_1.4-8                 mclust_6.1.4
     [45] tidyselect_1.2.1            digest_0.6.39
     [47] dplyr_1.2.1                 purrr_1.2.2
     [49] labeling_0.4.3              polyclip_1.10-7
-    [51] fastmap_1.2.0               grid_4.6.1
+    [51] fastmap_1.2.0               grid_4.6.2
     [53] colorspace_2.1-4            cli_3.6.6
     [55] SparseArray_1.12.3          magrittr_2.0.5
     [57] S4Arrays_1.12.1             dichromat_2.0-1
@@ -314,7 +313,7 @@ sessionInfo()
     [61] withr_3.0.3                 scales_1.4.0
     [63] rmarkdown_2.32              XVector_0.52.0
     [65] matrixStats_1.5.0           igraph_2.3.4
-    [67] otel_0.2.0                  gridExtra_2.3.1
+    [67] otel_0.3.0                  gridExtra_2.3.1
     [69] SpatialExperiment_1.22.0    memoise_2.0.1
     [71] evaluate_1.0.5              knitr_1.52
     [73] GenomicRanges_1.64.0        IRanges_2.46.0

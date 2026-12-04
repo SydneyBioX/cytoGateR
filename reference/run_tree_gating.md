@@ -18,7 +18,7 @@ run_tree_gating(
   neg_strength = 0.4,
   cutoff_method = c("mean", "equal_posteriors"),
   gmm_model_names = NULL,
-  workers = 1
+  BPPARAM = BiocParallel::SerialParam()
 )
 ```
 
@@ -79,10 +79,15 @@ run_tree_gating(
   for 1D GMM fitting (e.g., `"V"`, `"E"`). Use `NULL` (default) to allow
   selection by BIC.
 
-- workers:
+- BPPARAM:
 
-  Optional integer number of workers for parallel execution. Defaults to
-  1.
+  A
+  [`BiocParallelParam`](https://rdrr.io/pkg/BiocParallel/man/BiocParallelParam-class.html)
+  object controlling parallel tree building, one tree per cell type
+  (default
+  [`BiocParallel::SerialParam()`](https://rdrr.io/pkg/BiocParallel/man/SerialParam-class.html)).
+  Use, for example, `BiocParallel::MulticoreParam(4)` or
+  `BiocParallel::SnowParam(4)` to build trees in parallel.
 
 ## Value
 
@@ -153,12 +158,12 @@ tree_result <- run_tree_gating(
   max_depth = 1,
   min_cells = 100,
   min_score = 0.1,
-  workers = 1
+  BPPARAM = BiocParallel::SerialParam()
 )
 #> Building 1th tree - Tcell Cell Type.
-#> finished tree 1 - Tcell | elapsed: 0.041 s | peak RAM: 0.02 GB
+#> finished tree 1 - Tcell | elapsed: 0.039 s | peak RAM: 0.02 GB
 #> Building 2th tree - Bcell Cell Type.
-#> finished tree 2 - Bcell | elapsed: 0.024 s | peak RAM: 0.02 GB
+#> finished tree 2 - Bcell | elapsed: 0.025 s | peak RAM: 0.02 GB
 head(tree_result$hard_label)
 #> [1] "Uncertain" "Uncertain" "Uncertain" "Uncertain" "Uncertain" "Tcell"    
 ```

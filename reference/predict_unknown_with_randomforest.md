@@ -114,8 +114,7 @@ fit <- train_custom_randomforest(
   cv_folds = 2,
   repeats = 1,
   agreement_thresh = 0,
-  num_threads = 1,
-  seed = 1
+  num_threads = 1
 )
 #> Processing 1378 core cells via 1 repeated CV folds...
 #> Training final model on 1378 cleaned cells...
@@ -129,8 +128,8 @@ prediction <- predict_unknown_with_randomforest(
 table(SummarizedExperiment::colData(prediction$spe)$soft_tree_label_filled)
 #> 
 #>       Bcell     BnTcell         CD4         CD8     Myeloid  Neutrophil 
-#>         578        1389         422         391         230          12 
+#>         578        1361         419         398         244          12 
 #> Plasma_cell      Stroma        Treg       Tumor  Unassigned 
-#>          41         330         230          27         713 
+#>          40         323         240          21         727 
 # }
 ```

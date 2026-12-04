@@ -111,13 +111,13 @@ accessor:
 head(SpatialExperiment::spatialCoords(cytoGateR_example))
 ```
 
-           cell_x    cell_y
-    12_1  78.0000 1.0857143
-    12_2 219.7045 1.0227273
-    12_3 302.0800 0.7600000
-    12_4 365.7000 0.8500000
-    12_5 426.7273 0.4545455
-    12_6 473.0909 0.9545455
+         cell_x cell_y
+    12_1   78.0    1.1
+    12_2  219.7    1.0
+    12_3  302.1    0.8
+    12_4  365.7    0.8
+    12_5  426.7    0.5
+    12_6  473.1    1.0
 
 ## 4 Stored annotation outputs
 
@@ -184,13 +184,13 @@ supervised-learning reference.
 sessionInfo()
 ```
 
-    R version 4.6.1 (2026-06-24)
+    R version 4.6.2 (2026-10-29)
     Platform: x86_64-pc-linux-gnu
-    Running under: Ubuntu 24.04.5 LTS
+    Running under: Ubuntu 26.04.1 LTS
 
     Matrix products: default
     BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
-    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 
     locale:
      [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8
@@ -205,39 +205,39 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] cytoGateR_0.99.0
+    [1] cytoGateR_0.99.1
 
     loaded via a namespace (and not attached):
      [1] SummarizedExperiment_1.42.0 gtable_0.3.6
-     [3] rjson_0.2.23                xfun_0.61
-     [5] ggplot2_4.0.3               ggrepel_0.9.8
-     [7] Biobase_2.72.0              lattice_0.22-9
-     [9] vctrs_0.7.3                 tools_4.6.1
-    [11] generics_0.1.4              stats4_4.6.1
+     [3] rjson_0.2.23                xfun_0.63
+     [5] ggplot2_4.0.5               ggrepel_0.9.8
+     [7] Biobase_2.72.0              lattice_0.23-1
+     [9] vctrs_0.7.3                 tools_4.6.2
+    [11] generics_0.1.4              stats4_4.6.2
     [13] proxy_0.4-29                tibble_3.3.1
-    [15] pkgconfig_2.0.3             Matrix_1.7-5
-    [17] RColorBrewer_1.1-3          S7_0.2.2
+    [15] pkgconfig_2.0.3             Matrix_1.7-6
+    [17] RColorBrewer_1.1-3          S7_1.0.0
     [19] S4Vectors_0.50.3            lifecycle_1.0.5
-    [21] compiler_4.6.1              farver_2.1.2
-    [23] ggforce_0.5.0               Seqinfo_1.2.0
-    [25] graphlayouts_1.2.5          htmltools_0.5.9
+    [21] compiler_4.6.2              farver_2.1.2
+    [23] ggforce_0.6.0               Seqinfo_1.2.0
+    [25] graphlayouts_1.3.0          htmltools_0.5.9
     [27] yaml_2.3.12                 pillar_1.11.1
-    [29] tidyr_1.3.2                 MASS_7.3-65
+    [29] tidyr_1.3.2                 MASS_7.3-66
     [31] SingleCellExperiment_1.34.0 DelayedArray_0.38.2
-    [33] cachem_1.1.0                dbscan_1.2.7
+    [33] cachem_1.1.0                dbscan_1.3.0
     [35] magick_2.9.1                viridis_0.6.5
-    [37] abind_1.4-8                 mclust_6.1.3
+    [37] abind_1.4-8                 mclust_6.1.4
     [39] tidyselect_1.2.1            digest_0.6.39
     [41] dplyr_1.2.1                 purrr_1.2.2
     [43] polyclip_1.10-7             fastmap_1.2.0
-    [45] grid_4.6.1                  cli_3.6.6
+    [45] grid_4.6.2                  cli_3.6.6
     [47] SparseArray_1.12.3          magrittr_2.0.5
     [49] S4Arrays_1.12.1             dichromat_2.0-1
     [51] ggraph_2.2.2                tidygraph_1.3.1
     [53] withr_3.0.3                 scales_1.4.0
     [55] rmarkdown_2.32              XVector_0.52.0
     [57] matrixStats_1.5.0           igraph_2.3.4
-    [59] otel_0.2.0                  gridExtra_2.3.1
+    [59] otel_0.3.0                  gridExtra_2.3.1
     [61] SpatialExperiment_1.22.0    memoise_2.0.1
     [63] evaluate_1.0.5              knitr_1.52
     [65] GenomicRanges_1.64.0        IRanges_2.46.0
